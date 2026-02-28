@@ -96,6 +96,9 @@ instruction_lengths = {
 	0x0e7: 14, # device_store
 	0x2e7: 14, # theadgroup_store
 	0x0d7: 16, # image_store
+    0x077: 8,  # mistery opcode
+    0x0f7: 10,  # mistery opcode
+    0x00f: 10,  # mistery opcode
 }
 
 def instruction_length(code, offset):
@@ -109,6 +112,8 @@ def instruction_length(code, offset):
 			size = 12 # fmul is special???
 		else:
 			size = 6 + 2 * (code[offset + 4] & 3)
+	elif code[offset] == 0x6 and code[offset + 1] == 0:
+		return 2
 	elif op == 2: # cmpsel
 		if (code[offset + 2] & 1) == 0:
 			size = 6
@@ -142,8 +147,13 @@ def instruction_length(code, offset):
 		else:
 			size = 2 # wait
 	elif op == 7:
-		op = code[offset] | ((code[offset + 1] & 0xf) << 8)
-
+		if code[offset] in [0x77, 0xf7, 0x0f]:
+			op = code[offset]
+		else:
+			op = code[offset] | ((code[offset + 1] & 0xf) << 8)
+	elif op == f:
+		op = code[offset]
+    
 	if op in instruction_lengths:
 		size = instruction_lengths[op]
 	return size

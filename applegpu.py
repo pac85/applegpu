@@ -6136,6 +6136,17 @@ class StopInstructionDesc(InstructionDesc):
 	pseudocode = '''
 	end_execution()
 	'''
+#
+# @register
+# class StrangeLoadInstructionDesc(InstructionDesc):
+#     documentation_begin_group = 'Other Instructions'
+#     def __init__(self):
+#         super().__init__('wtf', size=4)
+#         self.add_constant(0, 8, 0b1110111)
+#         # self.add_operand(8,8,"addr")
+#         self.add_operand(ImmediateDesc('offset', 16,32))
+
+
 
 # Techincally these are all 2-byte wait instructions
 # But since all instructions have wait masks anyways, the only uses are as padding (nop)
@@ -6173,6 +6184,40 @@ class WaitInstructionDesc(InstructionDesc):
 		self.add_constant(0, 4, 0b0110)
 		self.add_constant(4, 6, 0)
 		self.add_operand(WaitDesc('W', lo=10, hi=13, use_label=False))
+
+@register
+class UnkMovImm32InstructionDesc(MaskedInstructionDesc):
+	#documentation_begin_group = 'Miscellaneous Instructions'
+	documentation_name = 'Move 32-bit immediate'
+	def __init__(self):
+		super().__init__('load_shader', size=8)
+		self.add_constant(0, 8, 0x77)
+		# self.add_operand(VariableDstDesc('D', l_off=18, h_off=60))
+		self.add_operand(ImmediateDesc('imm32', 23, 42))
+
+# @register
+# class LongJumpInstructionDesc(MaskedInstructionDesc):
+# 	#documentation_begin_group = 'Miscellaneous Instructions'
+# 	documentation_name = 'Move 32-bit immediate'
+# 	def __init__(self):
+# 		super().__init__('sjmp', size=10)
+# 		self.add_constant(0, 8, 0x0F)
+# 		self.add_constant(18, 7, 0b1010101)
+# 		# self.add_operand(VariableDstDesc('D', l_off=18, h_off=60))
+# 		self.add_operand(ImmediateDesc('imm32', 25, 46))
+
+
+@register
+class RegAllocInstructionDesc(MaskedInstructionDesc):
+	#documentation_begin_group = 'Miscellaneous Instructions'
+	documentation_name = 'Move 32-bit immediate'
+	def __init__(self):
+		super().__init__('ralloc', size=10)
+		self.add_constant(0, 8, 0xF7)
+		self.add_constant(8, 8 , 0x00)
+		self.add_constant(16, 8, 0x2A)
+		self.add_operand(ImmediateDesc('a', 43, 15))
+		self.add_operand(ImmediateDesc('b', 59, 15))
 
 def get_instruction_descriptor(n):
 	for o in instruction_descriptors:
