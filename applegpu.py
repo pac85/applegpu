@@ -6202,7 +6202,8 @@ class UnkMovImm32InstructionDesc(MaskedInstructionDesc):
 # 	def __init__(self):
 # 		super().__init__('sjmp', size=10)
 # 		self.add_constant(0, 8, 0x0F)
-# 		self.add_constant(18, 7, 0b1010101)
+# 		self.add_constant(16,8, 0x54)
+# 		#self.add_constant(18, 7, 0b1010101)
 # 		# self.add_operand(VariableDstDesc('D', l_off=18, h_off=60))
 # 		self.add_operand(ImmediateDesc('imm32', 25, 46))
 
@@ -6218,6 +6219,18 @@ class RegAllocInstructionDesc(MaskedInstructionDesc):
 		self.add_constant(16, 8, 0x2A)
 		self.add_operand(ImmediateDesc('a', 43, 15))
 		self.add_operand(ImmediateDesc('b', 59, 15))
+
+@register
+class StoreVarInstructionDesc(MaskedInstructionDesc):
+	#documentation_begin_group = 'Miscellaneous Instructions'
+	documentation_name = 'Store var'
+	def __init__(self):
+		super().__init__('st_var', size=8)
+		self.add_constant(0, 8, 0x57)
+		self.add_constant(8, 3 , 0b110)
+		self.add_constant(51, 4, 0b1001)
+		self.add_operand(ImmediateDesc('src', 25, 12))
+		self.add_operand(ImmediateDesc('dst', 37, 9))
 
 def get_instruction_descriptor(n):
 	for o in instruction_descriptors:
