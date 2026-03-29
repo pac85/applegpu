@@ -110,6 +110,8 @@ def instruction_length(code, offset):
 		return 6
 	if code[offset] == 0x2f:
 		return 10
+	if code[offset] == 0xe7:
+		return 12
 	if op == 0 or op == 1: # fadd/fmul/fmadd
 		if (code[offset + 2] & 4) == 0:
 			size = 4

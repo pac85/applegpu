@@ -5825,7 +5825,7 @@ class PackUnormInstructionDesc(MaskedInstructionDesc):
 
 	def __init__(self):
 		super().__init__('pack', size=10)
-		self.add_constant(0, 12, 0x497)
+		self.add_constant(0, 8, 0x97)
 		self.add_operand(PackUnormPackingEnumDesc('mode', 77))
 		self.add_operand(PackDstDesc('D', r_off=33)) # Dr not tested, but it's always set by the compiler, in the right place, and stops writing output registers if unset, so...
 		self.add_operand(PackSrcDesc('A', 41, d_off=63, i_off=59, s_off=60, r_off=70, n_off=72, a_off=71))
